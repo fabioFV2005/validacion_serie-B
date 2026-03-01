@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Billetes Bolivianos — Serie B</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- ─── Header ──────────────────────────────────────────── -->
+    <header class="header">
+        <div class="container header__inner">
+            <div class="header__brand">
+                <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 12l2 2 4-4" />
+                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" />
+                </svg>
+                <span class="header__title">Validador de Billetes</span>
+            </div>
+            <span class="header__badge">Serie B — Bolivia</span>
+        </div>
+    </header>
+
+    <!-- ─── Main Content ────────────────────────────────────── -->
+    <main class="container main">
+        <!-- Descripción -->
+        <section class="hero">
+            <h1 class="hero__title">Verifica tu billete boliviano</h1>
+            <p class="hero__subtitle">
+                Sube una imagen del billete o ingresa el número de serie manualmente
+                para comprobar si pertenece a la Serie B con rangos prohibidos.
+            </p>
+        </section>
+
+        <!-- Tabs de modo -->
+        <div class="tabs">
+            <button class="tab tab--active" data-tab="manual" id="tab-manual">
+                <svg class="tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                Ingresar número
+            </button>
+            <button class="tab" data-tab="imagen" id="tab-imagen">
+                <svg class="tab__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <polyline points="21 15 16 10 5 21" />
+                </svg>
+                Subir imagen
+            </button>
+        </div>
+
+        <!-- ─── Panel: Ingreso Manual ───────────────────────── -->
+        <div class="panel panel--active" id="panel-manual">
+            <div class="card">
+                <div class="card__body">
+                    <label class="label" for="serial-input">Número de serie</label>
+                    <p class="label__hint">Ejemplo: 011025800 B</p>
+                    <div class="input-group">
+                        <input type="text" id="serial-input" class="input" placeholder="Ej: 011025800 B" maxlength="15"
+                            autocomplete="off" spellcheck="false">
+                        <button class="btn btn--primary" id="btn-validar-manual">
+                            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 12l2 2 4-4" />
+                                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" />
+                            </svg>
+                            Validar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Panel: Subir Imagen ─────────────────────────── -->
+        <div class="panel" id="panel-imagen">
+            <div class="card">
+                <div class="card__body">
+                    <div class="dropzone" id="dropzone">
+                        <svg class="dropzone__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <p class="dropzone__text">Arrastra tu imagen aquí o <span class="dropzone__link">selecciona un
+                                archivo</span></p>
+                        <p class="dropzone__hint">PNG, JPG, BMP, TIFF, WEBP — Máx. 5 MB</p>
+                        <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.bmp,.tiff,.webp" hidden>
+                    </div>
+                    <!-- Preview de imagen -->
+                    <div class="preview" id="preview" style="display: none;">
+                        <img id="preview-img" class="preview__img" alt="Vista previa">
+                        <div class="preview__actions">
+                            <span class="preview__name" id="preview-name"></span>
+                            <button class="btn btn--ghost btn--sm" id="btn-remove">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                                    height="16">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg>
+                                Quitar
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full" id="btn-validar-imagen" disabled>
+                        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                            <polyline points="10 17 15 12 10 7" />
+                            <line x1="15" y1="12" x2="3" y2="12" />
+                        </svg>
+                        Analizar billete
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Resultado ───────────────────────────────────── -->
+        <div class="result" id="result" style="display: none;">
+            <div class="result__card" id="result-card">
+                <div class="result__icon-wrap" id="result-icon-wrap">
+                    <!-- Icono dinámico -->
+                </div>
+                <h2 class="result__title" id="result-title"></h2>
+                <p class="result__detail" id="result-detail"></p>
+                <div class="result__serial" id="result-serial" style="display: none;">
+                    <span class="result__label">N° de serie:</span>
+                    <span class="result__value" id="result-serial-value"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── Loading ─────────────────────────────────────── -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p class="loading__text">Procesando…</p>
+        </div>
+
+        <!-- ─── Info rangos ──────────────────────────────────── -->
+        <section class="info-section">
+            <h3 class="info-section__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                Rangos prohibidos Serie B
+            </h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <span class="info-card__denom">Bs 50</span>
+                    <ul class="info-card__list">
+                        <li>67,250,001 – 67,700,000</li>
+                        <li>69,050,001 – 69,500,000</li>
+                        <li>69,500,001 – 69,950,000</li>
+                        <li>69,950,001 – 70,400,000</li>
+                        <li>70,400,001 – 70,850,000</li>
+                        <li>70,850,001 – 71,300,000</li>
+                        <li>76,310,012 – 85,139,995</li>
+                        <li>86,400,001 – 86,850,000</li>
+                        <li>90,900,001 – 91,350,000</li>
+                        <li>91,800,001 – 92,250,000</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <span class="info-card__denom">Bs 20</span>
+                    <ul class="info-card__list">
+                        <li>87,280,145 – 91,646,549</li>
+                        <li>96,650,001 – 97,100,000</li>
+                        <li>99,800,001 – 100,250,000</li>
+                        <li>100,250,001 – 100,700,000</li>
+                        <li>109,250,001 – 109,700,000</li>
+                        <li>110,600,001 – 111,050,000</li>
+                        <li>111,050,001 – 111,500,000</li>
+                        <li>111,950,001 – 112,400,000</li>
+                        <li>112,400,001 – 112,850,000</li>
+                        <li>112,850,001 – 113,300,000</li>
+                        <li>114,200,001 – 114,650,000</li>
+                        <li>114,650,001 – 115,100,000</li>
+                        <li>115,100,001 – 115,550,000</li>
+                        <li>118,700,001 – 119,150,000</li>
+                        <li>119,150,001 – 119,600,000</li>
+                        <li>120,500,001 – 120,950,000</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <span class="info-card__denom">Bs 10</span>
+                    <ul class="info-card__list">
+                        <li>77,100,001 – 77,550,000</li>
+                        <li>78,000,001 – 78,450,000</li>
+                        <li>78,900,001 – 96,350,000</li>
+                        <li>96,350,001 – 96,800,000</li>
+                        <li>96,800,001 – 97,250,000</li>
+                        <li>98,150,001 – 98,600,000</li>
+                        <li>104,900,001 – 105,350,000</li>
+                        <li>105,350,001 – 105,800,000</li>
+                        <li>106,700,001 – 107,150,000</li>
+                        <li>107,600,001 – 108,050,000</li>
+                        <li>108,050,001 – 108,500,000</li>
+                        <li>109,400,001 – 109,850,000</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Footer ──────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; 2026 — Validador de Billetes Bolivianos. Uso informativo.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
